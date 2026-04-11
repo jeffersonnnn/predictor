@@ -1,0 +1,14 @@
+[tool.poetry]
+name = "predictor"
+version = "1.0.0"
+description = "A machine learning model for predictive analytics"
+
+[tool.poetry.dependencies]
+python = "^3.9"
+numpy = "1.22.3"
+pandas = "1.4.2"
+scikit-learn = "1.0.2"
+matplotlib = "3.5.1"
+
+[tool.poetry.dev-dependencies]
+pytest = "6.2.5"
