@@ -1,13 +1,17 @@
+from .loader import load_data
 import pandas as pd
-import numpy as np
 
-def handle_missing_values(df):
-    # Replace missing values with mean
-    df = df.fillna(df.mean())
-    return df
 
-def preprocess_data(df):
-    df = handle_missing_values(df)
-    # Remove any rows with missing values after filling
-    df = df.dropna()
-    return df
+def preprocess_data(data: pd.DataFrame) -> pd.DataFrame:
+    # Perform data preprocessing steps
+    data.dropna(inplace=True)
+    data.drop_duplicates(inplace=True)
+    return data
+
+
+def load_and_preprocess_data(file_path: str) -> pd.DataFrame:
+    data = load_data(file_path)
+    if data is not None:
+        return preprocess_data(data)
+    else:
+        return None
