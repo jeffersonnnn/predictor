@@ -1,16 +1,24 @@
-import pandas as pd
-from sklearn.model_selection import train_test_split
+# noqa: D100
 
-class DataLoader:
-    def __init__(self, file_path):
-        self.file_path = file_path
-    
-    def load_data(self):
-        data = pd.read_csv(self.file_path)
+"""
+Module for loading data.
+"""
+
+import pandas as pd
+
+def load_data(file_path: str) -> pd.DataFrame:
+    """
+    Loads data from a CSV file.
+
+    Args:
+        file_path (str): Path to the CSV file.
+
+    Returns:
+        pd.DataFrame: Loaded data.
+    """
+    try:
+        data = pd.read_csv(file_path)
         return data
-    
-    def split_data(self, data, test_size=0.2):
-        X = data.drop('target', axis=1)
-        y = data['target']
-        X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=test_size, random_state=42)
-        return X_train, X_test, y_train, y_test
+    except Exception as e:
+        print(f"Error loading data: {e}")
+        return None
